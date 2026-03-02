@@ -416,11 +416,64 @@ This project was **NOT pure "vibe coding"** - it was built through a structured 
 
 During **Planning & Design**, I used AI to explore alternatives and make informed decisions:
 
+**Critical Questioning Approach:**
+
+Every discussion with AI followed a probing pattern:
+- *"What are the tradeoffs between Clean Architecture vs layered architecture for a SaaS app?"*
+- *"Is there another approach? What are the alternatives?"*
+- *"What are the pros and cons of each option?"*
+- *"Which approach fits my specific use case better?"*
+
+This ensured I never accepted the first suggestion without understanding the full picture.
+
 **Example Discussions:**
 - *"What are the tradeoffs between Clean Architecture vs layered architecture for a SaaS app?"*
 - *"Should I use JPA entities separately or reuse domain entities? Pros/cons?"*
 - *"What's better for audit logging: Event Sourcing vs Decorator Pattern vs AOP?"*
 - *"Feature flags at database level vs in-memory: which scales better?"*
+
+### Development Workflow
+
+This project was built through **phased AI collaboration**, not ad-hoc prompting. Each phase had a specific purpose and AI tool:
+
+#### Phase 1: Foundation & Planning
+
+| Step | AI Used | Activity |
+|------|---------|----------|
+| 1 | Claude | Discuss general architecture plan, evaluate alternatives |
+| 2 | Claude | Generate technical docs (Clean Architecture, patterns) |
+| 3 | Claude | Generate initial PRD (features, API scope) |
+| 4 | Claude | Create API checkpoint spreadsheet |
+
+**Design Process:**
+- Every plan discussed with AI was challenged with: *"Is there another approach?"*
+- Asked for pros/cons of each alternative before deciding
+- Claude would present multiple options, I evaluated which fit the use case
+
+#### Phase 2: Core CRUD Development
+
+| Step | AI Used | Activity |
+|------|---------|----------|
+| 5 | Kimi (Code Agent) | Code each API endpoint |
+| 6 | Human | Manual review of every endpoint |
+| 7 | Iteration | Fix issues until all 47 endpoints done |
+
+#### Phase 3: Advanced Features
+
+| Step | AI Used | Activity |
+|------|---------|----------|
+| 8 | Claude | Discuss plan for RBAC, audit, bulk, cache, rate limiting |
+| 9 | Kimi + Minimax | Generate PRD & tech docs for each feature |
+| 10 | Kimi (Code Agent) | Implement feature code |
+| 11 | Human | Manual review |
+| 12 | Minimax | Update documentation |
+
+#### Why This Workflow Works
+
+- **Specialized AI tools** — Each AI has strengths: Claude for reasoning/docs, Kimi for code generation, Minimax for polishing
+- **Human at the wheel** — Every code change reviewed manually before acceptance
+- **Checkpoint tracking** — API checkpoint ensures nothing is missed
+- **Iterative validation** — Each phase builds on verified previous work
 
 **Decisions Made After AI Discussions:**
 - Clean Architecture chosen for separation of concerns and testability
