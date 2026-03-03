@@ -33,12 +33,4 @@ public class RateLimitConfig {
             Refill.intervally(properties.getDefaultRequestsPerMinute(), Duration.ofMinutes(1))
         );
     }
-
-    @Bean
-    public Bandwidth apiKeyBandwidth() {
-        return Bandwidth.classic(
-            properties.getApiKeyCapacity(),
-            Refill.intervally(properties.getApiKeyRequestsPerMinute(), Duration.ofMinutes(1))
-        );
-    }
 }
