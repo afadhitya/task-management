@@ -295,6 +295,48 @@ Caffeine.newBuilder()
 
 ---
 
+### 11. Rate Limiting
+
+**Implementation:** Bucket4j Token Bucket Algorithm with Caffeine Cache
+
+**Key Files:**
+- `infrastructure/ratelimit/RateLimitFilter.java`
+- `infrastructure/ratelimit/BucketProvider.java`
+- `infrastructure/ratelimit/RateLimitProperties.java`
+- `infrastructure/config/RateLimitConfig.java`
+
+**Features:**
+- Token bucket algorithm for smooth rate limiting
+- Tiered limits: Default (100/min) 
+- Identifier hierarchy: JWT user ID → IP address
+- HTTP 429 response with `Retry-After` header
+- Configurable via `application.properties`
+
+**Configuration:**
+```java
+// Token bucket with refill interval
+Bandwidth.classic(
+    properties.getDefaultCapacity(),
+    Refill.intervally(properties.getDefaultRequestsPerMinute(), Duration.ofMinutes(1))
+)
+```
+
+**Identifier Resolution:**
+```java
+// Priority: User ID (JWT) > IP Address
+if (jwtService.isTokenValid(jwt)) {
+    return "user:" + userId;  // Authenticated users
+}
+return "ip:" + clientIp;  // Fallback
+```
+
+**Benefits:**
+- **Smooth limiting** - Token bucket allows burst traffic within limit
+- **No database needed** - In-memory with Caffeine cache
+- **Production-ready** - Standard HTTP 429 with proper headers
+
+---
+
 ## Architecture Diagram
 
 ```

@@ -11,6 +11,4 @@ public class RateLimitProperties {
 
     private int defaultRequestsPerMinute;
     private int defaultCapacity;
-    private int apiKeyRequestsPerMinute;
-    private int apiKeyCapacity;
 }

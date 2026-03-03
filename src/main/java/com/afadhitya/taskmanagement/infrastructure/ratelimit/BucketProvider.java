@@ -12,17 +12,10 @@ public class BucketProvider {
 
     private final Cache<String, Bucket> bucketCache;
     private final Bandwidth defaultBandwidth;
-    private final Bandwidth apiKeyBandwidth;
 
     public Bucket getDefaultBucket(String key) {
         return bucketCache.get(key, k -> Bucket.builder()
-            .addLimit(defaultBandwidth)
-            .build());
-    }
-
-    public Bucket getApiKeyBucket(String key) {
-        return bucketCache.get(key, k -> Bucket.builder()
-            .addLimit(apiKeyBandwidth)
-            .build());
+                .addLimit(defaultBandwidth)
+                .build());
     }
 }

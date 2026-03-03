@@ -29,7 +29,6 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String BEARER_PREFIX = "Bearer ";
-    private static final String API_KEY_HEADER = "X-Api-Key";
 
     @Override
     protected void doFilterInternal(
@@ -39,11 +38,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
     ) throws ServletException, IOException {
 
         String identifier = extractIdentifier(request);
-        boolean isApiKey = isApiKeyRequest(request);
 
-        Bucket bucket = isApiKey
-            ? bucketProvider.getApiKeyBucket(identifier)
-            : bucketProvider.getDefaultBucket(identifier);
+        Bucket bucket = bucketProvider.getDefaultBucket(identifier);
 
         if (!bucket.tryConsume(1)) {
             log.warn("Rate limit exceeded for identifier: {}, URI: {}", identifier, request.getRequestURI());
@@ -74,17 +70,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
             }
         }
 
-        String apiKey = request.getHeader(API_KEY_HEADER);
-        if (StringUtils.hasText(apiKey)) {
-            return "apikey:" + apiKey;
-        }
-
         String clientIp = extractClientIp(request);
         return "ip:" + clientIp;
-    }
-
-    private boolean isApiKeyRequest(HttpServletRequest request) {
-        return StringUtils.hasText(request.getHeader(API_KEY_HEADER));
     }
 
     private String extractJwtFromRequest(HttpServletRequest request) {
